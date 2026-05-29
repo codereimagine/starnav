@@ -1,7 +1,0 @@
-node_modules/
-dist/
-*.png
-*.jpg
-.DS_Store
-# design artifacts kept locally, not in source (uptyme/bewthr convention)
-starnav-mock-*.html
