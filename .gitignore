@@ -5,3 +5,6 @@ dist/
 .DS_Store
 # design artifacts kept locally, not in source (uptyme/bewthr convention)
 starnav-mock-*.html
+
+# but docs/screenshots/*.png ARE tracked (used by README)
+!docs/screenshots/*.png
