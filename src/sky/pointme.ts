@@ -4,7 +4,7 @@
 // CompassHeading (iOS); 3s guard so desktops (no compass) don't hang; rAF lerp
 // for smoothing (never a CSS transition on a transform). HTTPS/localhost only.
 
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 
 const RAD = Math.PI / 180;
 const DEG = 180 / Math.PI;
@@ -51,7 +51,10 @@ export function useDeviceAim(alpha = 0.1) {
     error: null,
   });
   const alphaRef = useRef(alpha);
-  alphaRef.current = alpha;
+  // latest smoothing factor for the rAF loop, updated after commit rather than during render
+  useLayoutEffect(() => {
+    alphaRef.current = alpha;
+  });
   const target = useRef<{ az: number; alt: number } | null>(null);
   const disp = useRef<{ az: number; alt: number } | null>(null);
   const raf = useRef(0);
