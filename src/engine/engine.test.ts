@@ -6,7 +6,7 @@ import { star } from './stars';
 import { kepler, helioLBR, sunEclipticLongitude, centuriesT } from './planets';
 
 const ARCMIN = 1 / 60;
-const LAT = 40.71;
+const LAT = 40.71; // New York — any latitude works for the meridian-altitude identity
 
 describe('P1.1 transform — Meeus "Astronomical Algorithms" (2nd ed)', () => {
   it('Ex.13.b alt/az (Venus over Washington)', () => {
