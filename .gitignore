@@ -9,3 +9,6 @@ starnav-mock-*.html
 
 # but docs/screenshots/*.png ARE tracked (used by README)
 !docs/screenshots/*.png
+
+# TypeScript cache (GitHub Node.gitignore template)
+*.tsbuildinfo
