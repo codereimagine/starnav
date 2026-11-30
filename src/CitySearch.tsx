@@ -36,12 +36,19 @@ export function CitySearch({ open, observer, onSet, onLocate, onClose }: Props) 
   const inputRef = useRef<HTMLInputElement>(null);
   const debounceRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
+  // Reset transient state every time the view opens/closes. Done while
+  // rendering when `open` changes (React's "adjusting state when a prop
+  // changes"), so no extra render pass follows.
+  const [wasOpen, setWasOpen] = useState(open);
+  if (open !== wasOpen) {
+    setWasOpen(open);
+    if (open) setSaved(loadSaved());
+    else { setQuery(''); setResults([]); setSearching(false); setSearchError(false); }
+  }
+
+  // Focus the search field once the open animation has started.
   useEffect(() => {
-    if (!open) {
-      setQuery(''); setResults([]); setSearching(false); setSearchError(false);
-      return;
-    }
-    setSaved(loadSaved());
+    if (!open) return;
     const t = setTimeout(() => inputRef.current?.focus(), 180);
     return () => clearTimeout(t);
   }, [open]);
